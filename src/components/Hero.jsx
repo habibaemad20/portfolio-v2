@@ -32,7 +32,7 @@ export default function Hero({ t }) {
           <div className="pcloud float-a">
             <span className="pc-shadow">
               <span className="pc-rim" />
-              <img className="pc-img" src="../../public/WhatsApp Image 2026-12-07 at 2.48.44 AM.jpeg" alt={t.name} />
+              <img className="pc-img" src="/hero.webp" alt={t.name} />
             </span>
           </div>
         </div>
