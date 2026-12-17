@@ -5,26 +5,39 @@ export default async function handler(req, res) {
   if (!name || !email || !message) {
     return res.status(400).json({ success: false, message: 'Missing fields' })
   }
-
-  if (!process.env.W3F_KEY) {
-    return res.status(500).json({ success: false, message: 'W3F_KEY is missing on server' })
+  if (!process.env.RESEND_API_KEY) {
+    return res.status(500).json({ success: false, message: 'RESEND_API_KEY is missing on server' })
   }
 
+  const text = [
+    `Topic: ${topic}`,
+    service ? `Service: ${service}` : null,
+    `Name: ${name}`,
+    `Email: ${email}`,
+    '',
+    message,
+  ].filter(Boolean).join('\n')
+
   try {
-    const r = await fetch('https://api.web3forms.com/submit', {
+    const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify({
-        access_key: process.env.W3F_KEY,
+        from: 'Portfolio <onboarding@resend.dev>',
+        to: ['habibaemad238@gmail.com'],
+        reply_to: email,
         subject: `${topic} — ${name}`,
-        from_name: 'Portfolio',
-        name, email, message, topic, service,
+        text,
       }),
     })
-    const text = await r.text()
-    let j
-    try { j = JSON.parse(text) } catch { j = { success: false, message: text.slice(0, 150) } }
-    return res.status(r.ok ? 200 : r.status).json(j)
+    const j = await r.json().catch(() => ({}))
+    return res.status(r.ok ? 200 : r.status).json({
+      success: r.ok,
+      message: j.message || '',
+    })
   } catch (err) {
     return res.status(500).json({ success: false, message: 'Fetch failed: ' + err.message })
   }
