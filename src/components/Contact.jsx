@@ -7,6 +7,7 @@ const TOPICS_EN = ['Job opportunity', 'Collaboration', 'Question', 'Service requ
 const SERVICE_TOPIC = 3
 const SERVICES_EN = ['Portfolio / Website', 'React app / Dashboard', 'UI design / Redesign', 'Other']
 
+
 export default function Contact({ lang }) {
   const c = X[lang].contact
   const [st, setSt] = useState('idle')   // idle | sending | ok | err
@@ -14,6 +15,7 @@ export default function Contact({ lang }) {
   const [svc, setSvc] = useState(0)
   const [len, setLen] = useState(0)
   const [copied, setCopied] = useState(false)
+  const [why, setWhy] = useState('')
 
   const items = [
     links.linkedin && { n: 'LinkedIn', h: links.linkedin },
@@ -29,39 +31,33 @@ export default function Contact({ lang }) {
     } catch {}
   }
 
-  async function submit(e) {
-    e.preventDefault()
-    const form = e.currentTarget
-    const d = Object.fromEntries(new FormData(form))
-    if (d.botcheck) return setSt('ok')            // فخ البوتات
+   async function submit(e) {
+  e.preventDefault()
+  const form = e.currentTarget
+  const d = Object.fromEntries(new FormData(form))
+  if (d.botcheck) return setSt('ok')
 
-    const key = import.meta.env.VITE_W3F_KEY
-    if (!key) { console.warn('VITE_W3F_KEY is missing'); return setSt('err') }
-
-    const isSvc = topic === SERVICE_TOPIC
-    setSt('sending')
-    try {
-      const r = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: key,
-          subject: `${TOPICS_EN[topic]}${isSvc ? ' · ' + SERVICES_EN[svc] : ''} — ${d.name}`,
-          from_name: 'Portfolio',
-          topic: TOPICS_EN[topic],
-          service: isSvc ? SERVICES_EN[svc] : 'N/A',
-          name: d.name,
-          email: d.email,
-          message: d.message,
-        }),
-      })
-      const j = await r.json()
-      if (j.success) { form.reset(); setLen(0); setSt('ok') } else setSt('err')
-    } catch {
-      setSt('err')
-    }
+  setSt('sending')
+  try {
+    const r = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: d.name,
+        email: d.email,
+        message: d.message,
+        topic: TOPICS_EN[topic],
+        service: topic === SERVICE_TOPIC ? SERVICES_EN[svc] : undefined,
+      }),
+    })
+    const j = await r.json().catch(() => ({}))
+    if (j.success) { form.reset(); setLen(0); setWhy(''); setSt('ok') }
+    else { setWhy(`HTTP ${r.status}: ${j.message || ''}`); setSt('err') }
+  } catch (err) {
+    setWhy('تعذّر الاتصال: ' + err.message)
+    setSt('err')
   }
-
+}
   return (
     <section id="contact" className="relative overflow-hidden py-14 md:py-16">
       <div className="relative max-w-5xl mx-auto px-5">
@@ -171,6 +167,7 @@ export default function Contact({ lang }) {
                   {st === 'err' && (
                     <p role="alert" className="cmsg err">
                       {c.err}{' '}
+                      <br /><small style={{ direction: 'ltr', display: 'inline-block' }}>{why}</small>
                       {links.email && <>{c.errMail} <a href={'mailto:' + links.email}>{links.email}</a></>}
                     </p>
                   )}
