@@ -63,9 +63,9 @@ export const projects = [
 ]
 // الشهادات: img = صورة الشهادة (حطيها في public/certs/). لو فاضي بيظهر إطار فاضي
 export const certs = [
-  { id: 'nti-web', t: { ar: 'تدريب تطوير الويب', en: 'Web Development Training' }, org: 'NTI', img: '../public/Screenshot 2026-12-16 174057.png' },
-  { id: 'nti-ux', t: { ar: 'تدريب صيفي في UI/UX', en: 'UI/UX Summer Training' }, org: 'NTI', img: '../public/Screenshot 2026-12-16 175005.png' },
-    { id: 'security', t: { ar: 'تدريبcyper security', en: 'cyper security Training' }, org: 'huawai', img: '../public/Screenshot 2026-12-16 at 17-41-25 Habiba Emad Al-Tokhy Mohamed.pdf.png' },
+  { id: 'nti-web', t: { ar: 'تدريب تطوير الويب', en: 'Web Development Training' }, org: 'NTI', img: '/certs/web-design.png' },
+  { id: 'nti-ux', t: { ar: 'تدريب صيفي في UI/UX', en: 'UI/UX Summer Training' }, org: 'NTI', img: '/certs/uiux-nti.png' },
+    { id: 'security', t: { ar: 'تدريبcyper security', en: 'cyper security Training' }, org: 'huawai', img: '/certs/security.png' },
 
   // مثال لما تجهزي الصورة:
   // { id: 'x', t: { ar: 'اسم الشهادة', en: 'Certificate name' }, org: 'الجهة', img: '/certs/x.jpg' },
