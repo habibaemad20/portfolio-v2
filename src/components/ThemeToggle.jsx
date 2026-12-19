@@ -17,13 +17,13 @@ export default function ThemeToggle({ theme, setTheme }) {
           </linearGradient>
           <mask id="moon-mask">
             <rect width="32" height="32" fill="white" />
-            {/* دايرة بتقص الجرم فتطلع هلال، وبتبعد لما نرجع للشمس */}
+            {/* */}
             <circle cx="21" cy="11" r="8" fill="black"
               style={{ transform: dark ? 'translate(0,0)' : 'translate(16px,-16px)', transition: t }} />
           </mask>
         </defs>
 
-        {/* الأشعة */}
+        {/* */}
         <g
           stroke="url(#sunmoon)" strokeWidth="2" strokeLinecap="round"
           style={{

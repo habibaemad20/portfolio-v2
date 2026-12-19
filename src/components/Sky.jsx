@@ -43,7 +43,6 @@ export default function Sky({ theme }) {
       x.fill()
     }
 
-    // وردة بخمس ورقات
     const flower = (r, color) => {
       x.fillStyle = color
       for (let i = 0; i < 5; i++) {
@@ -54,7 +53,6 @@ export default function Sky({ theme }) {
       x.beginPath(); x.arc(0, 0, r * 0.36, 0, 6.283); x.fill()
     }
 
-    // لمعة بأربع أطراف
     const sparkle = (r, color) => {
       x.fillStyle = color
       x.beginPath()
@@ -95,7 +93,6 @@ if (b.flower) {
   x.fillStyle = b.color
   cloud(0, 0, b.r / 25)
 } else {
-  // لمعة دهبي
   x.scale(0.4 + 0.2 * glow, 0.3 + 0.2 * glow)
   x.globalAlpha = 0.35 + 0.3 * glow
   sparkle(b.r * 1, '#d4a45f')

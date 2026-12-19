@@ -41,7 +41,6 @@ export default function Journey({ t, lang }) {
     }))
   }, [N])
 
-  // مكان الطيارة والخط المتملي عند مسافة d
   const place = (d) => {
     const p = pathRef.current
     if (!p || !boxRef.current || !len) return
@@ -57,7 +56,6 @@ export default function Journey({ t, lang }) {
   }
   placeRef.current = place
 
-  // الطيارة بتطير للمحطة المختارة
   useEffect(() => {
     if (!len) return
     const target = (len * i) / (N - 1)

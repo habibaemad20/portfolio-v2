@@ -1,32 +1,38 @@
-// ضيفي مشروع جديد = ضيفي كائن جديد هنا
-// cats: react / js / html / full / design
+
 export const projects = [
+    {
+    id: 'rafeeq', cats: ['react', 'full'], emoji: '🐾', img: '/projects/rafeeq.webp',
+    tech: ['React', 'TypeScript', 'Supabase', 'Tailwind v4'],
+    live: 'https://lnkd.in/eiXS2jTj', repo: 'https://lnkd.in/e4CJSBsi',
+    ar: { t: 'Rafeeq (رفيق)', d: 'مدير مهام ومشاريع بيرشّحلك خطوة واحدة تركّزي عليها، ومعاه Mascot مرسوم بـ SVG بيتفاعل مع مهامك. بـ 4 لغات ودعم كامل للـ RTL.' },
+    en: { t: 'Rafeeq', d: 'A task and project manager that suggests one next step to focus on, with an SVG-drawn mascot that reacts to your tasks. 4 languages, full RTL.' },
+  },
   {
     id: 'skyora', cats: ['react', 'full'], emoji: '🌦️', img: '/projects/skyora.png',
     tech: ['React', 'API'],
     live: 'https://skyoraa.vercel.app/', repo: '#',
-    ar: { t: 'Skyora', d: 'تطبيق طقس يعتمد على API، وهو النسخة الأولى من المشروع.' },
+ar: { t: 'Skyora', d: 'تطبيق طقس بيشتغل بـ API، وده الإصدار الأول منه.' },
     en: { t: 'Skyora', d: 'A weather app powered by an API, built as the first version of the project.' },
   },
   {
     id: 'gadgetize', cats: ['full'], emoji: '🛒', img: '/projects/gadgetize.png',
     tech: ['E-Commerce', 'NTI'],
     live: 'https://habibaemad20.github.io/NTI-project/', repo: 'https://github.com/habibaemad20/NTI-project',
-    ar: { t: 'Gadgetize', d: 'موقع تجارة إلكترونية.' },
+ar: { t: 'Gadgetize', d: 'موقع تجارة إلكترونية.' },
     en: { t: 'Gadgetize', d: 'An e-commerce website.' },
   },
   {
     id: 'restaurant', cats: ['full'], emoji: '🍽️', img: '/projects/resturant.png',
     tech: ['Full Website'],
     live: 'https://habibaemad20.github.io/Brastra/', repo: 'https://github.com/habibaemad20/Brastra',
-    ar: { t: 'Restaurant', d: 'موقع مطعم متكامل.' },
+ar: { t: 'Restaurant', d: 'موقع مطعم متكامل.' },
     en: { t: 'Restaurant', d: 'A complete restaurant website.' },
   },
   {
     id: 'tasky', cats: ['js'], emoji: '✅', img: '/projects/tasky.png',
     tech: ['JavaScript'],
     live: 'https://habibaemad20.github.io/Tasky/', repo: 'https://github.com/habibaemad20/Tasky',
-    ar: { t: 'Tasky List', d: 'تطبيق قائمة مهام بـ JavaScript.' },
+ar: { t: 'Tasky List', d: 'تطبيق قائمة مهام بـ JavaScript.' },
     en: { t: 'Tasky List', d: 'A to-do list app built with JavaScript.' },
   },
 
@@ -34,7 +40,7 @@ export const projects = [
     id: 'agency', cats: ['html'], emoji: '🏢', img: '/projects/agency.png',
     tech: ['HTML', 'CSS'],
     live: 'https://habibaemad20.github.io/simplyy/', repo: 'https://github.com/habibaemad20/simplyy',
-    ar: { t: 'Agency Website', d: 'موقع وكالة بـ HTML وCSS.' },
+ar: { t: 'Agency Website', d: 'موقع وكالة بـ HTML وCSS.' },
     en: { t: 'Agency Website', d: 'An agency website built with HTML and CSS.' },
   },
   {
@@ -48,33 +54,19 @@ export const projects = [
     id: 'portfolio-v1', cats: ['html', 'js'], emoji: '🗂️', img: '/projects/portfolio-v1.png',
     tech: ['HTML', 'CSS', 'JavaScript'],
     live: 'https://habibaemad20.github.io/My-portfolio/', repo: 'https://github.com/habibaemad20/My-portfolio',
-    ar: { t: 'Portfolio (v1)', d: 'نسختي الأولى من البورتفوليو، وهي توثّق بداية رحلتي.' },
-    en: { t: 'Portfolio (v1)', d: 'My first portfolio, documenting the start of my journey.' },
+ar: { t: 'Portfolio (v1)', d: 'أول بورتفوليو عملته، وبيحكي بداية رحلتي.' },    en: { t: 'Portfolio (v1)', d: 'My first portfolio, documenting the start of my journey.' },
   },
 
-  // ===== مثال مشروع UI/UX: شيلي // وعدّلي =====
-  // {
-  //   id: 'ux-1', type: 'design', cats: ['design'], emoji: '🎨', img: '/projects/ux-1.png',
-  //   tech: ['Figma', 'UI/UX'],
-  //   live: 'رابط البروتوتايب (Figma)', repo: 'رابط دراسة الحالة (Behance أو PDF)',
-  //   ar: { t: 'اسم المشروع', d: 'جملة عن المشكلة التي حلّها التصميم.' },
-  //   en: { t: 'Project name', d: 'One line about the problem the design solves.' },
-  // },
 ]
-// الشهادات: img = صورة الشهادة (حطيها في public/certs/). لو فاضي بيظهر إطار فاضي
 export const certs = [
-  { id: 'nti-web', t: { ar: 'تدريب تطوير الويب', en: 'Web Development Training' }, org: 'NTI', img: '/certs/web-design.png' },
-  { id: 'nti-ux', t: { ar: 'تدريب صيفي في UI/UX', en: 'UI/UX Summer Training' }, org: 'NTI', img: '/certs/uiux-nti.png' },
-    { id: 'security', t: { ar: 'تدريبcyper security', en: 'cyper security Training' }, org: 'huawai', img: '/certs/security.png' },
-
-  // مثال لما تجهزي الصورة:
-  // { id: 'x', t: { ar: 'اسم الشهادة', en: 'Certificate name' }, org: 'الجهة', img: '/certs/x.jpg' },
+  { id: 'web', t: { ar: 'مصمّمة ويب', en: 'Web Designer' }, org: 'Digital Egypt Youth · NTI', meta: '90 + 30 hrs · 91%', img: '/certs/web-design.webp' },
+  { id: 'uiux-nti', t: { ar: 'UI/UX Design (تدريب صيفي)', en: 'UI/UX Design (Summer Training)' }, org: 'ITIDA · NTI', meta: '120 hrs · 97.5%', img: '/certs/uiux-nti.webp' },
+  { id: 'security', t: { ar: 'HCIA-Security', en: 'HCIA-Security' }, org: 'NTI × Huawei', meta: '80 hrs · 98%', img: '/certs/security.webp' },
+  { id: 'uiux-gdg', t: { ar: 'UI/UX Bootcamp', en: 'UI/UX Bootcamp' }, org: 'GDG On Campus · Benha University', meta: '36 hrs', img: '/certs/uiux-gdg.webp' },
 ]
-
-// لينكات التواصل: اللي فاضي مش بيظهر
 export const links = {
-  email: 'habibaemad238@gmail.com',          // مثلًا 'name@gmail.com'
-  linkedin: 'linkedin.com/in/habiba-emad-0a6505357',       // لينك البروفايل
+  email: 'habibaemad238@gmail.com',         
+  linkedin: 'linkedin.com/in/habiba-emad-0a6505357',     
   github: 'https://github.com/habibaemad20',
-  whatsapp: '01019602995',       // مثلًا 'https://wa.me/20xxxxxxxxxx'
+  whatsapp: '01019602995',       
 }

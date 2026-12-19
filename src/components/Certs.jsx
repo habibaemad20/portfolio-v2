@@ -3,12 +3,6 @@ import Reveal from './Reveal'
 import { X } from '../extra'
 import { certs } from '../data'
 
-const Medal = () => (
-  <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <circle cx="12" cy="9" r="5" /><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5L15 13.5" />
-  </svg>
-)
-
 export default function Certs({ lang }) {
   const c = X[lang].certs
   const [open, setOpen] = useState(null)
@@ -38,28 +32,22 @@ export default function Certs({ lang }) {
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="wall">
+          <div className="hang-row">
             {certs.map((x, k) => (
-              <button
-                key={x.id}
-                className={'frame' + (x.img ? '' : ' ph')}
-                onClick={() => x.img && setOpen(k)}
-                aria-label={x.t[lang]}
-                disabled={!x.img}
-              >
-                <span className="ctape" />
-                <span className="frame-pic">
-                  {x.img ? (
+              <div key={x.id} className="hang" style={{ '--k': k }}>
+                <span className="hstring" />
+                <span className="hcw"><span className="hcloud" /></span>
+                <button className="frame" onClick={() => setOpen(k)} aria-label={x.t[lang]}>
+                  <span className="frame-pic">
                     <img src={x.img} alt={x.t[lang]} loading="lazy" draggable={false} />
-                  ) : (
-                    <span className="frame-ph"><Medal /><small>{c.soon}</small></span>
-                  )}
-                </span>
-                <span className="frame-cap">
-                  <b>{x.t[lang]}</b>
-                  <span>{x.org}</span>
-                </span>
-              </button>
+                  </span>
+                  <span className="frame-cap">
+                    <b>{x.t[lang]}</b>
+                    <span>{x.org}</span>
+                    {x.meta && <small>{x.meta}</small>}
+                  </span>
+                </button>
+              </div>
             ))}
           </div>
         </Reveal>

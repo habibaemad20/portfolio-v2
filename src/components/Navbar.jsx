@@ -11,7 +11,6 @@ export default function Navbar({ t, theme, setTheme, lang, setLang }) {
   const box = useRef(null)
   const refs = useRef({})
 
-  // السكرول: تصغير + إخفاء + شريط التقدم
   useEffect(() => {
     const f = () => {
       const y = scrollY
@@ -24,7 +23,6 @@ export default function Navbar({ t, theme, setTheme, lang, setLang }) {
     return () => removeEventListener('scroll', f)
   }, [])
 
-  // أنهي قسم إنتي فيه
   useEffect(() => {
     const o = new IntersectionObserver(
       (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
@@ -37,7 +35,6 @@ export default function Navbar({ t, theme, setTheme, lang, setLang }) {
     return () => o.disconnect()
   }, [])
 
-  // مكان الفقاعة المنزلقة
   useEffect(() => {
     const measure = () => {
       const el = refs.current[active]

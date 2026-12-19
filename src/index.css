@@ -508,15 +508,12 @@ html[lang='ar'] .t-name { line-height: 1.2; }
 .win:hover .win-body img { transform: translateY(min(0px, calc(-100% + 100cqh))); }
 .pemoji { font-size: 3.4rem; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2)); }
 
-/* على الموبايل مفيش هوفر، فالصورة بتتحرك لوحدها ببطء */
 @media (hover: none) {
   .win-body img { animation: peek 9s ease-in-out infinite alternate; }
   @keyframes peek { to { transform: translateY(min(0px, calc(-100% + 100cqh))); } }
 }
 
-/* غيمة صغيرة بتطل من ركن النافذة */
 .win-puff { width: 4.4rem; top: -1.25rem; inset-inline-end: 1.3rem; z-index: 2; pointer-events: none; }
-/* ===== Projects: صف أفقي مضغوط ===== */
 .fchips { margin-bottom: 1.4rem; }
 
 .ptrack { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch;
@@ -539,7 +536,6 @@ html[lang='ar'] .t-name { line-height: 1.2; }
 .pdot:hover { background: var(--acc); transform: scale(1.3); }
 .pdot.on { width: 1.55rem; height: 1.04rem; border-radius: 0; background: linear-gradient(120deg, var(--pri), var(--acc)); -webkit-mask: var(--cloud) center / 100% 100% no-repeat; mask: var(--cloud) center / 100% 100% no-repeat; }
 .ptrack:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; border-radius: 1rem; }
-/* ===== Projects: أسهم الديسكتوب (للأجهزة اللي فيها ماوس بس) ===== */
 .pwrap { position: relative; }
 .parrow { display: none; }
 @media (hover: hover) and (min-width: 768px) {
@@ -574,7 +570,7 @@ html[lang='ar'] .sg-t { font-size: 0.88rem; letter-spacing: 0; text-transform: n
 .svc-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12% 13% 6%; gap: 2cqw; }
 .svc-t { font-size: max(0.9rem, 6.4cqw); font-weight: 600; line-height: 1.15; color: var(--t-head); }
 .svc-d { font-size: max(0.7rem, 3.9cqw); line-height: 1.5; color: var(--t-body); }
-/* ===== Skills & Services: نسخة هادية ===== */
+/* ===== Skills & Services:===== */
 .sk-pill { padding: 0.4rem 1.05rem; border-radius: 999px; font-size: 0.84rem; font-weight: 500; color: var(--t-tab, var(--mut)); background: var(--tab, var(--card)); box-shadow: inset 0 0 0 1px var(--bd); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s, color 0.3s, box-shadow 0.3s; }
 .sk-pill:hover { transform: translateY(-2px); background: linear-gradient(120deg, var(--on-a), var(--on-b)); color: var(--on-fg); box-shadow: none; }
 
@@ -584,23 +580,19 @@ html[lang='ar'] .sg-t { font-size: 0.88rem; letter-spacing: 0; text-transform: n
 .sv-n { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--acc); margin-bottom: 0.5rem; }
 .sv-t { font-size: 1.05rem; font-weight: 600; color: var(--fg); }
 .sv-d { max-width: 16rem; margin: 0.5rem auto 0; font-size: 0.84rem; line-height: 1.65; color: var(--mut); }
-/* ===== Skills & Services: ستايل أحسن ===== */
+/* ===== Skills & Services: ===== */
 .sk-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.15rem; border-radius: 999px; font-size: 0.88rem; font-weight: 500; color: var(--t-tab, var(--mut)); background: var(--tab, var(--card)); box-shadow: inset 0 0 0 1px var(--bd), 0 6px 12px -8px rgba(20, 30, 50, 0.35); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s, color 0.3s, box-shadow 0.3s; }
 .sk-pill::before { content: ''; width: 0.42rem; height: 0.42rem; border-radius: 50%; background: linear-gradient(120deg, var(--on-a), var(--on-b)); transition: background 0.3s, transform 0.3s; }
 .sk-pill:hover { transform: translateY(-3px); background: linear-gradient(120deg, var(--on-a), var(--on-b)); color: var(--on-fg); box-shadow: 0 10px 18px -10px var(--on-b); }
 .sk-pill:hover::before { background: var(--on-fg); transform: scale(1.4); }
 
-/* دخول المهارات واحدة ورا التانية */
 .rv:not(.in) .sk-pill { opacity: 0; }
 .rv.in .sk-pill { animation: pillin 0.55s calc(var(--k, 0) * 55ms) backwards cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes pillin { from { opacity: 0; transform: translateY(12px) scale(0.9); } }
 
-/* فاصل الخدمات */
 .sv-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.8rem; }
 .sv-head span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--bd)); }
 .sv-head span:last-child { transform: scaleX(-1); }
-
-/* كروت الخدمات */
 .sv-cards { display: grid; gap: 2.6rem; grid-template-columns: 1fr; padding-top: 1.8rem; }
 @media (min-width: 768px) { .sv-cards { grid-template-columns: repeat(3, 1fr); gap: 1.4rem; } }
 .sv-card { position: relative; padding: 0 1.4rem 1.5rem; text-align: center; border-radius: 1.6rem; background: var(--card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px var(--bd), 0 14px 26px -18px rgba(20, 30, 50, 0.35); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s; }
@@ -618,7 +610,6 @@ html[lang='ar'] .sg-t { font-size: 0.88rem; letter-spacing: 0; text-transform: n
 .rv:not(.in) .sv-card { opacity: 0; }
 .rv.in .sv-card { animation: cardin 0.7s calc(var(--k, 0) * 120ms) backwards cubic-bezier(0.2, 0.7, 0.2, 1); }
 @keyframes cardin { from { opacity: 0; transform: translateY(24px); } }
-/* ===== جدار الشهادات ===== */
 .wall { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.4rem 1.6rem; padding-top: 0.6rem; }
 .frame { position: relative; width: min(100%, 16rem); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: center; cursor: zoom-in; transform: rotate(var(--r, 0deg)); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .frame:nth-child(odd) { --r: -1.6deg; }
@@ -702,3 +693,32 @@ html[lang='ar'] .fmark { line-height: 1.1; }
 html[lang='ar'] .ccard-k { letter-spacing: 0; text-transform: none; font-size: 0.8rem; }
 .ccard .cmail { overflow-wrap: anywhere; font-size: 0.88rem; }
 .cnote { margin-top: 1.4rem; font-size: 0.82rem; color: var(--mut); }
+/* ===== شهادات معلّقة ===== */
+.hang-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem 1.6rem; }
+.hang { position: relative; width: min(100%, 15.5rem); padding-top: 3.4rem; transform-origin: 50% 0; animation: sway 6.5s ease-in-out infinite alternate; animation-delay: calc(var(--k, 0) * -1.4s); }
+.hang:nth-child(even) { margin-top: 1.8rem; }
+.hang:hover { animation-play-state: paused; }
+@keyframes sway { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+.hstring { position: absolute; top: 1.4rem; left: 50%; width: 2px; height: 2.3rem; margin-left: -1px; background: var(--acc); opacity: 0.65; }
+.hcw { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 3.6rem; filter: drop-shadow(0 4px 6px rgba(20, 30, 50, 0.22)); }
+:root[data-theme='dark'] .hcw { filter: drop-shadow(0 0 8px rgba(157, 180, 200, 0.25)); }
+.hcloud { display: block; aspect-ratio: 365 / 245; background: var(--cl-rim); -webkit-mask: var(--cloud) center / 100% 100% no-repeat; mask: var(--cloud) center / 100% 100% no-repeat; }
+.hang .frame { width: 100%; --r: 0deg !important; margin-top: 0 !important; }
+.frame-cap small { display: block; margin-top: 0.2rem; font-size: 0.72rem; font-weight: 600; color: var(--acc); }
+
+/* ===== الغيمة اللي بتمشي معاكي ===== */
+.cf-root { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.cf, .cf-t { position: fixed; left: 0; top: 0; opacity: 0; transition: opacity 0.35s; will-change: transform; }
+.cf { width: 3.6rem; }
+.cf-t { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--cl-rim); }
+.cf-root.on .cf { opacity: 1; }
+.cf-root.on .cf-t { opacity: 0.75; }
+.cf-svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 6px 8px rgba(20, 30, 50, 0.28)); animation: cfbob 3.2s ease-in-out infinite; }
+:root[data-theme='dark'] .cf-svg { filter: drop-shadow(0 0 10px rgba(157, 180, 200, 0.35)); }
+@keyframes cfbob { 50% { translate: 0 -4px; } }
+.cf-eye { transform-box: fill-box; transform-origin: center; animation: cfblink 4.5s infinite; }
+@keyframes cfblink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+
+/* شرارات الضغط */
+.spk { position: fixed; z-index: 70; pointer-events: none; font-size: 0.95rem; color: var(--acc); animation: spk 0.75s ease-out forwards; }
+@keyframes spk { from { opacity: 1; transform: translate(-50%, -50%) scale(0.6); } to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(120deg); } }

@@ -13,7 +13,6 @@ const Chev = ({ next }) => (
   </svg>
 )
 
-// الدومين اللي بيظهر في شريط عنوان النافذة
 const host = (u) => {
   try {
     const x = new URL(u)
@@ -56,7 +55,6 @@ export default function Projects({ t, lang }) {
     setAct(best)
   }
 
-  // روح للكارت رقم k
   const go = (k) => {
     const el = track.current
     const c = el.querySelectorAll('.wcard')[k]
@@ -65,7 +63,6 @@ export default function Projects({ t, lang }) {
     const r = c.getBoundingClientRect()
     el.scrollBy({ left: r.left + r.width / 2 - (tr.left + tr.width / 2), behavior: 'smooth' })
   }
-    // خطوة ثابتة بعرض كارت (والاتجاه بيتعكس في العربي)
   const stepBy = (d) => {
     const el = track.current
     const c = el.querySelector('.wcard')
@@ -90,7 +87,6 @@ export default function Projects({ t, lang }) {
     if (e.key === back) { e.preventDefault(); prev() }
   }
 
-  // سحب بالماوس (اللمس بيشتغل عادي)
   const down = (e) => {
     if (e.pointerType !== 'mouse') return
     const el = track.current

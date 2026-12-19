@@ -11,7 +11,7 @@ import Skills from './components/Skills'
 import Certs from './components/Certs'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-
+import CloudFollower from './components/CloudFollower'
 export default function App() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme)
   const [lang, setLang] = useState(() => {
@@ -38,7 +38,7 @@ export default function App() {
   return (
     <>
       <Sky theme={theme} />
-      
+      <CloudFollower />
       <div className="relative z-10">
         <Navbar t={t} theme={theme} setTheme={setTheme} lang={lang} setLang={setLang} />
         <ThemeToggle theme={theme} setTheme={setTheme} />
