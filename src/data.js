@@ -14,6 +14,27 @@ export const projects = [
 ar: { t: 'Skyora', d: 'تطبيق طقس بيشتغل بـ API، وده الإصدار الأول منه.' },
     en: { t: 'Skyora', d: 'A weather app powered by an API, built as the first version of the project.' },
   },
+    {
+    id: 'food-bridge', type: 'design', cats: ['design'], emoji: '🍲', img: '/projects/food-bridge.webp',
+    tech: ['UI/UX', 'Solo project'],
+    live: 'https://www.behance.net/gallery/260446101/food-bridge',
+    ar: { t: 'Food Bridge', d: 'مشروع UI/UX عملته لوحدي من الفكرة لحد التصميم النهائي.' },
+    en: { t: 'Food Bridge', d: 'A UI/UX project I designed on my own, from the initial idea to the final screens.' },
+  },
+  {
+    id: 'smart-budget', type: 'design', cats: ['design'], emoji: '💰', img: '/projects/smart-budget.webp',
+    tech: ['UI/UX', 'Team project'],
+    live: 'https://www.behance.net/gallery/254896413/Smart-Budget-Finance-App-UIUX',
+    ar: { t: 'Smart Budget', d: 'تصميم UI/UX لتطبيق مالي لإدارة الميزانية، اتعمل مع فريقي.' },
+    en: { t: 'Smart Budget', d: 'A UI/UX design for a budgeting and finance app, created with my team.' },
+  },
+  {
+    id: 'ecocycle', type: 'design', cats: ['design'], emoji: '♻️', img: '/projects/ecocycle.webp',
+    tech: ['UI/UX', 'Team project'],
+    live: 'https://www.behance.net/gallery/243107587/Ecocycle',
+    ar: { t: 'Ecocycle', d: 'مشروع UI/UX اتعمل مع فريقي.' },
+    en: { t: 'Ecocycle', d: 'A UI/UX project created with my team.' },
+  },
   {
     id: 'gadgetize', cats: ['full'], emoji: '🛒', img: '/projects/gadgetize.png',
     tech: ['E-Commerce', 'NTI'],
@@ -66,7 +87,7 @@ export const certs = [
 ]
 export const links = {
   email: 'habibaemad238@gmail.com',         
-  linkedin: 'linkedin.com/in/habiba-emad-0a6505357',     
+  linkedin: 'https://linkedin.com/in/habiba-emad-0a6505357',
   github: 'https://github.com/habibaemad20',
-  whatsapp: '01019602995',       
+  whatsapp: 'https://wa.me/201019602995',       
 }

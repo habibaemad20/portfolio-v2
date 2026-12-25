@@ -57,7 +57,17 @@ export default function Navbar({ t, theme, setTheme, lang, setLang }) {
         className="fixed top-0 inset-x-0 h-[3px] z-50 bg-gradient-to-r from-pri to-acc"
         style={{ transform: `scaleX(${progress})`, transformOrigin: lang === 'ar' ? 'right' : 'left' }}
       />
-
+      <svg
+        viewBox="0 0 34 24" aria-hidden="true" className="sp-plane"
+        style={{
+          [lang === 'ar' ? 'right' : 'left']: `calc((100% - 22px) * ${progress})`,
+          scale: lang === 'ar' ? '-1 1' : '1 1',
+          opacity: scrolled ? 1 : 0,
+        }}
+      >
+        <path d="M0 3L34 12L0 21L8 12Z" fill="var(--pri)" />
+        <path d="M8 12L34 12L0 21Z" fill="var(--acc)" />
+      </svg>
       <header
       className="fixed inset-x-0 top-0 z-40 px-3"
       >

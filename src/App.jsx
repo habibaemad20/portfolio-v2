@@ -12,6 +12,7 @@ import Certs from './components/Certs'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import CloudFollower from './components/CloudFollower'
+import useMotion from './motion'
 export default function App() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme)
   const [lang, setLang] = useState(() => {
@@ -22,7 +23,7 @@ export default function App() {
     }
   })
   const t = T[lang]
-
+  useMotion()
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     try { localStorage.setItem('theme', theme) } catch {}

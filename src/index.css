@@ -26,6 +26,7 @@
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { overflow-x: clip; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-latin); transition: background 0.5s, color 0.5s; }
 html[lang='ar'] body { font-family: var(--f-ar); }
 .display { font-family: var(--f-latin); letter-spacing: -0.02em; }
@@ -228,8 +229,15 @@ html[lang='ar'] .display { font-family: var(--f-ar); letter-spacing: 0; }
 /* ===== عني: مربعات ===== */
 
 /* ===== ظهور تدريجي ===== */
-.rv { opacity: 0; transform: translateY(28px); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rv { --rvx: 0px; --rvy: 28px; --rvs: 1; opacity: 0; transform: translate3d(var(--rvx), var(--rvy), 0) scale(var(--rvs)); transition: opacity 0.8s, transform 0.95s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .rv.in { opacity: 1; transform: none; }
+/* أنواع الظهور: up (الافتراضي) | down | start | end | zoom */
+.rv[data-v='down'] { --rvy: -28px; }
+.rv[data-v='start'] { --rvx: -56px; --rvy: 0px; }
+.rv[data-v='end'] { --rvx: 56px; --rvy: 0px; }
+html[dir='rtl'] .rv[data-v='start'] { --rvx: 56px; }
+html[dir='rtl'] .rv[data-v='end'] { --rvx: -56px; }
+.rv[data-v='zoom'] { --rvy: 22px; --rvs: 0.93; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
 
 /* ===== غيمات الحقايق السريعة ===== */
@@ -694,11 +702,17 @@ html[lang='ar'] .ccard-k { letter-spacing: 0; text-transform: none; font-size: 0
 .ccard .cmail { overflow-wrap: anywhere; font-size: 0.88rem; }
 .cnote { margin-top: 1.4rem; font-size: 0.82rem; color: var(--mut); }
 /* ===== شهادات معلّقة ===== */
-.hang-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem 1.6rem; }
-.hang { position: relative; width: min(100%, 15.5rem); padding-top: 3.4rem; transform-origin: 50% 0; animation: sway 6.5s ease-in-out infinite alternate; animation-delay: calc(var(--k, 0) * -1.4s); }
-.hang:nth-child(even) { margin-top: 1.8rem; }
+.hang-row { --gap-x: 0.8rem; --cols: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem var(--gap-x); }
+.hang { position: relative; width: calc((100% - (var(--cols) - 1) * var(--gap-x)) / var(--cols)); max-width: 19rem; padding-top: 3.4rem; transform-origin: 50% 0; animation: sway 6.5s ease-in-out infinite alternate; animation-delay: calc(var(--k, 0) * -1.4s); }
 .hang:hover { animation-play-state: paused; }
 @keyframes sway { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+@media (min-width: 900px) {
+  .hang-row { --gap-x: 1.2rem; --cols: 4; }
+  /* 5 أو 6 أو 9 شهادات: 3 في الصف عشان الصف الأخير يبقى متوازن */
+  .hang-row:has(.hang:nth-child(5):last-child),
+  .hang-row:has(.hang:nth-child(6):last-child),
+  .hang-row:has(.hang:nth-child(9):last-child) { --cols: 3; }
+}
 .hstring { position: absolute; top: 1.4rem; left: 50%; width: 2px; height: 2.3rem; margin-left: -1px; background: var(--acc); opacity: 0.65; }
 .hcw { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 3.6rem; filter: drop-shadow(0 4px 6px rgba(20, 30, 50, 0.22)); }
 :root[data-theme='dark'] .hcw { filter: drop-shadow(0 0 8px rgba(157, 180, 200, 0.25)); }
@@ -714,7 +728,10 @@ html[lang='ar'] .ccard-k { letter-spacing: 0; text-transform: none; font-size: 0
 .cf-root.on .cf { opacity: 1; }
 .cf-root.on .cf-t { opacity: 0.75; }
 .cf-svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 6px 8px rgba(20, 30, 50, 0.28)); animation: cfbob 3.2s ease-in-out infinite; }
-:root[data-theme='dark'] .cf-svg { filter: drop-shadow(0 0 10px rgba(157, 180, 200, 0.35)); }
+:root[data-theme='dark'] .cf-svg {
+  filter: drop-shadow(1.5px 0 0 #9db4c8) drop-shadow(-1.5px 0 0 #9db4c8) drop-shadow(0 1.5px 0 #9db4c8) drop-shadow(0 -1.5px 0 #9db4c8) drop-shadow(0 0 12px rgba(157, 180, 200, 0.3));
+}
+:root[data-theme='dark'] .cf-t { box-shadow: 0 0 0 1.5px #9db4c8; }
 @keyframes cfbob { 50% { translate: 0 -4px; } }
 .cf-eye { transform-box: fill-box; transform-origin: center; animation: cfblink 4.5s infinite; }
 @keyframes cfblink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
@@ -722,3 +739,67 @@ html[lang='ar'] .ccard-k { letter-spacing: 0; text-transform: none; font-size: 0
 /* شرارات الضغط */
 .spk { position: fixed; z-index: 70; pointer-events: none; font-size: 0.95rem; color: var(--acc); animation: spk 0.75s ease-out forwards; }
 @keyframes spk { from { opacity: 1; transform: translate(-50%, -50%) scale(0.6); } to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(120deg); } }
+
+/* ===== الغيمة اللي بتمشي مع الماوس: أغمق وأوضح في الدارك ===== */
+:root[data-theme='dark'] .cf,
+:root[data-theme='dark'] .cf-t { --cl-rim: #47576d; --pri: #ffffff; --acc: #e59a90; }
+
+/* ===== حركة السكرول ===== */
+.sp-plane { position: fixed; top: -5px; z-index: 51; width: 22px; height: 16px; pointer-events: none; transition: opacity 0.3s; }
+.rv.in h2 { animation: clearup 0.9s 0.1s backwards ease-out; }
+@keyframes clearup { from { opacity: 0; filter: blur(10px); letter-spacing: 0.04em; } }
+.rv.in .hang { animation: sway 6.5s ease-in-out calc(var(--k, 0) * -1.4s) infinite alternate, certin 0.9s calc(0.15s + var(--k, 0) * 140ms) backwards cubic-bezier(0.34, 1.56, 0.64, 1); }
+.rv:not(.in) .hang { opacity: 0; }
+@keyframes certin { from { opacity: 0; translate: 0 -40px; } }
+.rv:not(.in) .wcard { animation-play-state: paused; }
+
+/* ===== ميل الكروت مع الماوس ===== */
+@media (hover: hover) {
+  .win:hover { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.02); transition-duration: 0.15s; }
+  .frame:hover:not(:disabled) { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.03); transition-duration: 0.15s; }
+  .sv-card:hover { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-plane { display: none; }
+  .rv.in h2, .rv.in .hang { animation: none; }
+  .rv:not(.in) .hang { opacity: 1; }
+}
+
+/* ===== فورم التواصل: إصلاحات وحركة ===== */
+/* حقل الحماية من السبام: لازم يكون مخفي */
+.hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+
+/* اختيار الخدمة: بينزل بنعومة والخيارات بتظهر واحدة ورا التانية */
+.svc-pick { animation: svcopen 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes svcopen { from { opacity: 0; transform: translateY(-10px); } }
+.svc-pick .tchip { animation: chipin 0.5s calc(0.08s + var(--k, 0) * 70ms) backwards cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes chipin { from { opacity: 0; transform: translateY(8px) scale(0.9); } }
+
+/* لينكات التواصل جنب بعض */
+.clinks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* دخول كروت الإيميل واللينكات والفورم واحد ورا التاني */
+.rv:not(.in) .ccard, .rv:not(.in) .clinks .sk-pill, .rv:not(.in) .cform form > * { opacity: 0; }
+.rv.in .ccard { animation: cardin 0.7s backwards cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rv.in .ccard:nth-child(2) { animation-delay: 0.12s; }
+.rv.in .clinks .sk-pill { animation: pillin 0.55s backwards cubic-bezier(0.34, 1.56, 0.64, 1); }
+.rv.in .clinks .sk-pill:nth-child(2) { animation-delay: 0.08s; }
+.rv.in .clinks .sk-pill:nth-child(3) { animation-delay: 0.16s; }
+.rv.in .cform form > * { animation: rise 0.6s backwards cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rv.in .cform form > *:nth-child(2) { animation-delay: 0.08s; }
+.rv.in .cform form > *:nth-child(3) { animation-delay: 0.16s; }
+.rv.in .cform form > *:nth-child(4) { animation-delay: 0.24s; }
+.rv.in .cform form > *:nth-child(5) { animation-delay: 0.32s; }
+.rv.in .cform form > *:nth-child(6) { animation-delay: 0.4s; }
+
+/* رسالة الخطأ بتهتز هزة خفيفة */
+.cmsg.err { animation: shake 0.5s; }
+@keyframes shake { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
+
+/* إطار واضح لما بتتنقلي بالكيبورد */
+:where(a, button, [role='radio'], .frame):focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv:not(.in) .ccard, .rv:not(.in) .clinks .sk-pill, .rv:not(.in) .cform form > * { opacity: 1; }
+}

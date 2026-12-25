@@ -22,10 +22,11 @@ export const T = {
         },
         {
           t: 'بتعلّم إيه؟',
-          p: [
-            'بتعلّم Front-End Development وUI/UX Design، وبقيت دلوقتي متمكنة في React.',
-            'بهتم أعمل واجهات شكلها حلو، وفي نفس الوقت سهلة وعملية. ومش بكتفي بمتابعة الكورسات: بجرّب وأغلط وأصلّح وأكمّل.',
-            'وحاليًا بوسّع مهاراتي في الـ Back-End عشان أفهم اللي بيحصل ورا الكواليس وأبقى مطوّرة متكاملة.',
+          p: ['  ',
+            
+              'بتعلّم Front-End Development وUI/UX Design، وبقيت دلوقتي متمكنة في React.',
+            'بهتم أعمل واجهات شكلها حلو، وفي نفس الوقت سهلة وعملية. ومش بكتفي بمتابعة الكورسات: بجرّب وأغلط وأكمّل.',
+            'وحاليًا بوسّع مهاراتي في الـ Back-End عشان أفهم اللي بيحصل ورا الكواليس ',
           ],
           tags: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX', 'Java'],
           loop: ['أجرّب', 'أغلط', 'أصلّح', 'أكمّل'],
@@ -107,8 +108,8 @@ export const T = {
           t: 'What am I learning?',
           p: [
             'Front-End Development and UI/UX Design, and I’m now comfortable with React.',
-            'I care about building interfaces that are not only visually appealing but also intuitive and functional. I don’t just follow tutorials: I try, I fail, I improve, and I keep going.',
-            'Right now I’m expanding into Back-End to understand what happens behind the scenes and grow into a more well-rounded developer.',
+            ' I don’t just follow tutorials: I try, I fail, I improve, and I keep going.',
+            'Right now I’m expanding into Back-End to understand what happens behind the scenes',
           ],
           tags: ['React', 'TypeScript', 'Tailwind CSS', 'UI/UX', 'Java'],
           loop: ['I try', 'I fail', 'I improve', 'I keep going'],

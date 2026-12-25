@@ -7,9 +7,25 @@ const TOPICS_EN = ['Job opportunity', 'Collaboration', 'Question', 'Service requ
 const SERVICE_TOPIC = 3
 const SERVICES_EN = ['Portfolio / Website', 'React app / Dashboard', 'UI design / Redesign', 'Other']
 
+// نصوص احتياطية: لو ناقصة من extra.js الصفحة ما تقعش، وتستخدم دي
+const FALLBACK = {
+  ar: {
+    svcT: 'إيه الخدمة المطلوبة؟',
+    services: ['بورتفوليو / موقع', 'تطبيق React / داشبورد', 'تصميم / إعادة تصميم UI', 'حاجة تانية'],
+    open: 'افتح',
+    reply: 'ممكن تبعتلي رسالة هنا أو على أي حساب من دول.',
+  },
+  en: {
+    svcT: 'Which service do you need?',
+    services: SERVICES_EN,
+    open: 'Open',
+    reply: 'You can message me here or on any of these profiles.',
+  },
+}
+
 
 export default function Contact({ lang }) {
-  const c = X[lang].contact
+  const c = { ...FALLBACK[lang], ...X[lang].contact }
   const [st, setSt] = useState('idle')   // idle | sending | ok | err
   const [topic, setTopic] = useState(0)
   const [svc, setSvc] = useState(0)
@@ -132,11 +148,11 @@ export default function Contact({ lang }) {
                   </div>
 
                   {topic === SERVICE_TOPIC && (
-                    <div className="svc">
+                    <div className="svc-pick">
                       <p className="cl-t">{c.svcT}</p>
                       <div className="tchips" role="radiogroup" aria-label={c.svcT}>
                         {c.services.map((x, k) => (
-                          <button key={k} type="button" role="radio" aria-checked={svc === k} className={'tchip' + (svc === k ? ' on' : '')} onClick={() => setSvc(k)}>
+                          <button key={k} type="button" role="radio" aria-checked={svc === k} className={'tchip' + (svc === k ? ' on' : '')} style={{ '--k': k }} onClick={() => setSvc(k)}>
                             {x}
                           </button>
                         ))}

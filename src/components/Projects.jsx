@@ -190,8 +190,14 @@ export default function Projects({ t, lang }) {
                         {x.tech.map((s) => <span key={s} className="gtag">{s}</span>)}
                       </div>
                       <div className="pbtns flex justify-center gap-2 mt-3.5">
-                        <Btn href={x.live} external>{ux ? p.proto : p.live}</Btn>
-                        <Btn href={x.repo} external variant="ghost">{ux ? p.case : p.code}</Btn>
+{ux ? (
+  <Btn href={x.live} external>{p.case}</Btn>
+) : (
+  <>
+    <Btn href={x.live} external>{p.live}</Btn>
+    {x.repo && x.repo !== '#' && <Btn href={x.repo} external variant="ghost">{p.code}</Btn>}
+  </>
+)}
                       </div>
                     </article>
                   )
