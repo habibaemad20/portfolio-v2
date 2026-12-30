@@ -14,15 +14,22 @@ export const projects = [
 ar: { t: 'Skyora', d: 'تطبيق طقس بيشتغل بـ API، وده الإصدار الأول منه.' },
     en: { t: 'Skyora', d: 'A weather app powered by an API, built as the first version of the project.' },
   },
+  //   {
+  //   id: 'food-bridge', type: 'design', cats: ['design'], emoji: '🍲', img: '/projects/food-bridge.webp',
+  //   tech: ['UI/UX', 'Solo project'],
+  //   live: 'https://www.behance.net/gallery/260446101/food-bridge',
+  //   ar: { t: 'FoodBridge', d: 'نظام لتقليل هدر الأكل والتبرع بيه: بينقل الأكل الزيادة من المطاعم والفنادق للجمعيات ة UI/UX من الريسيرش للبروتوتايب.' },
+  //   en: { t: 'FoodBridge', d: 'A food waste reduction and donation system that moves surplus food from restaurants and other' },
+  // },
     {
-    id: 'food-bridge', type: 'design', cats: ['design'], emoji: '🍲', img: '/projects/food-bridge.webp',
-    tech: ['UI/UX', 'Solo project'],
-    live: 'https://www.behance.net/gallery/260446101/food-bridge',
-    ar: { t: 'FoodBridge', d: 'نظام لتقليل هدر الأكل والتبرع بيه: بينقل الأكل الزيادة من المطاعم والفنادق للجمعيات ة UI/UX من الريسيرش للبروتوتايب.' },
-    en: { t: 'FoodBridge', d: 'A food waste reduction and donation system that moves surplus food from restaurants and other' },
+    id: 'ala-fein', type: 'design', cats: ['design'], emoji: '🚌', img: '/projects/ala-fein.webp',
+    tech: ['UI/UX', 'Concept project', 'Figma'],
+    live: 'https://www.behance.net/gallery/260665803/_',
+    ar: { t: 'على فين؟', d: 'مفهوم لتطبيق مواصلات عربي أولًا، متحكي كأنه رحلة واحدة: من خطة البحث والركاب لحد الـ user flows وشاشات الموبايل والديسكتوب لأربع باقات.' },
+    en: { t: 'Ala Fein', d: 'An Arabic-first transit guide concept, told as one ride: from the research plan and passengers to user flows and mobile and desktop screens for four plans.' },
   },
   {
-    id: 'gadgetize', cats: ['full'], emoji: '🛒', img: '/projects/agency.webp',
+    id: 'gadgetize', cats: ['full'], emoji: '🛒', img: '/projects/gadgetize.webp',
     tech: ['E-Commerce', 'NTI'],
     live: 'https://habibaemad20.github.io/NTI-project/', repo: 'https://github.com/habibaemad20/NTI-project',
 ar: { t: 'Gadgetize', d: 'موقع تجارة إلكترونية.' },
@@ -41,6 +48,12 @@ ar: { t: 'Gadgetize', d: 'موقع تجارة إلكترونية.' },
     live: 'https://habibaemad20.github.io/Tasky/', repo: 'https://github.com/habibaemad20/Tasky',
 ar: { t: 'Tasky List', d: 'تطبيق قائمة مهام بـ JavaScript.' },
     en: { t: 'Tasky List', d: 'A to-do list app built with JavaScript.' },
+  },
+    {
+    id: 'portfolio-v1', cats: ['html', 'js'], emoji: '🗂️', img: '/projects/portfolio-v1.webp',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    live: 'https://habibaemad20.github.io/My-portfolio/', repo: 'https://github.com/habibaemad20/My-portfolio',
+ar: { t: 'Portfolio (v1)', d: 'أول بورتفوليو عملته، وبيحكي بداية رحلتي.' },    en: { t: 'Portfolio (v1)', d: 'My first portfolio, documenting the start of my journey.' },
   },
   {
     id: 'restaurant', cats: ['full'], emoji: '🍽️', img: '/projects/restaurant.webp'
@@ -67,12 +80,7 @@ ar: { t: 'Agency Website', d: 'موقع وكالة بـ HTML وCSS.' },
     en: { t: 'Agency Website', d: 'An agency website built with HTML and CSS.' },
   },
 
-  {
-    id: 'portfolio-v1', cats: ['html', 'js'], emoji: '🗂️', img: '/projects/portfolio-v1.webp',
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    live: 'https://habibaemad20.github.io/My-portfolio/', repo: 'https://github.com/habibaemad20/My-portfolio',
-ar: { t: 'Portfolio (v1)', d: 'أول بورتفوليو عملته، وبيحكي بداية رحلتي.' },    en: { t: 'Portfolio (v1)', d: 'My first portfolio, documenting the start of my journey.' },
-  },
+
 
 ]
 export const certs = [
