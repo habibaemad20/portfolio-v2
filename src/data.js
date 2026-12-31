@@ -93,5 +93,5 @@ export const links = {
   email: 'habibaemad238@gmail.com',         
   linkedin: 'https://linkedin.com/in/habiba-emad-0a6505357',
   github: 'https://github.com/habibaemad20',
-  whatsapp: 'https://wa.me/201019602995',       
+       
 }
