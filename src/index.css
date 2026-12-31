@@ -766,3 +766,9 @@ html[lang='ar'] .ccard-k { letter-spacing: 0; text-transform: none; font-size: 0
 /* حلقة الضغط */
 .rip { position: fixed; z-index: 69; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--acc); pointer-events: none; animation: rip 0.7s ease-out forwards; }
 @keyframes rip { to { transform: scale(5); opacity: 0; } }
+
+#about .tpanel { aspect-ratio: auto; min-height: 15rem; margin-top: 3.5rem; padding: 1.5rem clamp(1.4rem, 7%, 2.5rem) 2.2rem; border-radius: 4.5rem; -webkit-mask: none; mask: none; isolation: isolate; }
+#about .tpanel::before, #about .tpanel::after,
+html[dir='rtl'] #about .tpanel::before { content: ''; display: block; position: absolute; z-index: -1; margin: 0; border: 0; border-radius: 50%; aspect-ratio: 1; height: auto; background: var(--panel); transform: none; transition: none; }
+#about .tpanel::before { width: 38%; top: 0; inset-inline-start: 18%; translate: 0 -34%; }
+#about .tpanel::after { width: 27%; top: 0; inset-inline-start: 52%; translate: 0 -30%; }
