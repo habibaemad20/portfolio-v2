@@ -8,7 +8,7 @@ export const T = {
       role: 'مطوّرة Front-End ومصمّمة UI/UX',
       c1: 'شوف مشاريعي',
       cv: 'حمّل الـ CV',
-      cvFile: '/Habiba-Emad-CV-AR.pdf',
+cvFile: '/Habiba-Emad-CV-EN.pdf',
     },
     about: {
       label: 'اتعرّف عليا',
