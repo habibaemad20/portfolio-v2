@@ -64,14 +64,15 @@ export default function Sky({ theme }) {
       x.fill()
     }
 
-    const draw = () => {
-      t++
+    // k = كام فريم (بحساب 60 فريم في الثانية) عدّى من آخر رسمة، عشان السرعة تفضل ثابتة
+    const draw = (k = 1) => {
+      t += k
       x.clearRect(0, 0, w, h)
       const sy = scrollY
 
       x.fillStyle = dark ? '#9db4c8' : '#8fa3b5'
       for (const cl of clouds) {
-        if (!rm) { cl.x += cl.v; if (cl.x > w + 150) cl.x = -150 }
+        if (!rm) { cl.x += cl.v * k; if (cl.x > w + 150) cl.x = -150 }
         const span = h + 200
         const y = ((((cl.y - sy * 0.06 * cl.s) % span) + span) % span) - 100
         x.globalAlpha = 0.1
@@ -103,12 +104,20 @@ x.restore()
       x.globalAlpha = 1
     }
 
-    const loop = () => { draw(); raf = requestAnimationFrame(loop) }
+    // رسم 30 فريم في الثانية بدل 60: نفس الشكل تقريبًا وحمل أقل على الجهاز
+    let last = 0
+    const loop = (now = 0) => {
+      raf = requestAnimationFrame(loop)
+      const dt = now - last
+      if (dt < 32) return
+      last = now
+      draw(Math.min(dt / 16.67, 4))
+    }
     const onResize = () => { if (Math.abs(innerWidth - w) > 1 || Math.abs(innerHeight - h) > 120) { init(); if (rm) draw() } }
 
     init()
     if (rm) draw()
-    else loop()
+    else raf = requestAnimationFrame(loop)
     addEventListener('resize', onResize)
     return () => { cancelAnimationFrame(raf); removeEventListener('resize', onResize) }
   }, [theme])
